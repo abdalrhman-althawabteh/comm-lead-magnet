@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design tokens — playful "KiddoLearn"-style palette, AI theme
+   ============================================================ */
+:root {
+  --background: #fffaf2;
+  --foreground: #2b2740;
+
+  /* Brand accents */
+  --orange: #ff7a3d;
+  --orange-deep: #f25c1a;
+  --yellow: #ffc94d;
+  --mint: #34d4ac;
+  --sky: #59a6f6;
+  --lavender: #a78bfa;
+  --pink: #ff8fb1;
+
+  /* Pastel section backgrounds */
+  --mint-soft: #e6fbf4;
+  --sky-soft: #e8f2ff;
+  --lavender-soft: #f1ecff;
+  --peach-soft: #fff1e6;
+  --pink-soft: #ffeef4;
+  --yellow-soft: #fff7e0;
+
+  --card: #ffffff;
+  --border-soft: #f0e7da;
+  --shadow-soft: 0 18px 40px -18px rgba(43, 39, 64, 0.25);
+  --shadow-pop: 0 12px 0 0 rgba(43, 39, 64, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-orange: var(--orange);
+  --color-orange-deep: var(--orange-deep);
+  --color-yellow: var(--yellow);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-lavender: var(--lavender);
+  --color-pink: var(--pink);
+
+  --color-mint-soft: var(--mint-soft);
+  --color-sky-soft: var(--sky-soft);
+  --color-lavender-soft: var(--lavender-soft);
+  --color-peach-soft: var(--peach-soft);
+  --color-pink-soft: var(--pink-soft);
+  --color-yellow-soft: var(--yellow-soft);
+
+  --color-card: var(--card);
+  --color-border-soft: var(--border-soft);
+
+  --font-display: var(--font-fredoka), var(--font-cairo), system-ui, sans-serif;
+  --font-body: var(--font-nunito), var(--font-cairo), system-ui, sans-serif;
+
+  --radius-3xl: 1.75rem;
+}
+
+/* Arabic / RTL: switch the whole type system to Cairo */
+[dir="rtl"] {
+  --font-display: var(--font-cairo), system-ui, sans-serif;
+  --font-body: var(--font-cairo), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(1100px 520px at 85% -8%, var(--peach-soft), transparent 60%),
+    radial-gradient(900px 500px at 5% 5%, var(--sky-soft), transparent 55%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Decorative dotted texture used behind some sections */
+.bg-dots {
+  background-image: radial-gradient(rgba(43, 39, 64, 0.06) 1.4px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+/* Chunky offset shadow look on cards & buttons */
+.shadow-pop {
+  box-shadow: var(--shadow-pop);
+}
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+/* Button hover lift */
+.btn-lift {
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+.btn-lift:hover {
+  transform: translateY(-3px);
+}
+.btn-lift:active {
+  transform: translateY(0);
+}
+
+/* Entrance + ambient animations */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pop-in {
+  0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes blob {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 42% 44% 56% 58%; }
+  50% { border-radius: 58% 42% 38% 62% / 58% 56% 44% 42%; }
+}
+
+.animate-floaty { animation: floaty 5s ease-in-out infinite; }
+.animate-blob { animation: blob 9s ease-in-out infinite; }
+.pop-in {
+  opacity: 0;
+  animation: pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-floaty, .animate-blob, .pop-in { animation: none; opacity: 1; }
+  html { scroll-behavior: auto; }
+}
