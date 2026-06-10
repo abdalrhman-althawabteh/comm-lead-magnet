@@ -1,17 +1,20 @@
-# Nexora AI — Lead Magnet Landing Page
+# Leads Alchemy — Lead Magnet Landing Page
 
-A bilingual (Arabic RTL ⇄ English LTR), playful landing page that sells an AI agency's
+A bilingual (Arabic RTL ⇄ English LTR) landing page that sells an AI agency's
 services and captures leads in exchange for a free PDF. Built with **Next.js 16 (App
 Router) + Tailwind CSS v4 + Supabase**.
 
+Design: refined **orange / ink / cream** with a subtle grid texture, outline buttons,
+custom outline line-icons (no emojis), and a hero browser-window mockup.
+
 ## Features
 
-- 🎨 Colorful, playful design (pill badges, rounded cards, gradient hero, big CTA band)
-- 🌐 **Language toggle** (top-right 🌐) — swaps all copy and flips RTL/LTR. Preference saved.
-- 📩 **Lead capture modal** (Name, Email, Company/Website/Social link) on every CTA
-- 📄 Delivers a PDF after submission (placeholder included for testing)
-- 🗄️ **Supabase-ready** — server-side insert with the service-role key (kept secret)
-- 🧪 Works **before** Supabase is set up (dev fallback still serves the PDF)
+- Refined orange/ink/cream design with grid texture and custom outline icons
+- **Language toggle** — swaps all copy and flips RTL/LTR. Preference saved.
+- **Lead capture modal** (Name, Email, Company/Website/Social link) on every CTA
+- Delivers a PDF after submission (placeholder included for testing)
+- **Supabase-ready** — server-side insert with the service-role key (kept secret)
+- Works **before** Supabase is set up (dev fallback still serves the PDF)
 
 ## Quick start
 

@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import { Fredoka, Nunito, Cairo } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono, Cairo } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
 
-// Playful rounded display font (Latin)
-const fredoka = Fredoka({
-  variable: "--font-fredoka",
+// Clean modern grotesque for Latin display + body
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-// Friendly rounded body font (Latin)
-const nunito = Nunito({
-  variable: "--font-nunito",
+// Technical mono for tool pills & small labels
+const mono = JetBrains_Mono({
+  variable: "--font-mono-tech",
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+  weight: ["400", "500", "700"],
 });
 
-// Arabic + Latin — used for the whole UI in RTL mode
+// Arabic + Latin — used for the whole UI in RTL mode (heavy weights for display)
 const cairo = Cairo({
   variable: "--font-cairo",
   subsets: ["arabic", "latin"],
@@ -25,9 +25,16 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "Nexora AI — Build AI That Actually Ships",
+  title: "Leads Alchemy — AI Strategy & Build for Your Business",
   description:
-    "We design and ship production AI agents, chatbots and automations for companies. Download the free AI Playbook.",
+    "We sit with you, map your operations, set an AI strategy, then build the custom tools and agents ourselves — ready in two weeks. Download the free AI guide.",
+  icons: { icon: "/logo.png", apple: "/logo.png" },
+  openGraph: {
+    title: "Leads Alchemy — AI Strategy & Build for Your Business",
+    description:
+      "We design and build AI inside your business — from strategy to launch.",
+    images: ["/logo.png"],
+  },
 };
 
 export default function RootLayout({
@@ -39,7 +46,7 @@ export default function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`${fredoka.variable} ${nunito.variable} ${cairo.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${mono.variable} ${cairo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col overflow-x-hidden">
         <LanguageProvider>{children}</LanguageProvider>

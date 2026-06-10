@@ -1,58 +1,49 @@
 // ============================================================
-// Bilingual copy dictionary (EN + AR).
-// The language toggle simply swaps which object is active and
-// flips the document direction. Edit text here — components are
-// purely presentational and read from this file.
+// Bilingual copy dictionary (EN + AR) for Leads Alchemy.
+// The language toggle swaps the active object and flips direction.
+// All visuals use outline icons (see components/ui/Icons.tsx) — no emojis.
 // ============================================================
+
+import type { IconKey } from "@/components/ui/Icons";
 
 export type Lang = "en" | "ar";
 
-export const BRAND = "Nexora AI";
+export const BRAND = "Leads Alchemy";
 
 export interface LinkItem {
   label: string;
   href: string;
 }
 export interface IconCard {
-  emoji: string;
+  icon: IconKey;
   title: string;
   text: string;
-  accent: AccentKey;
 }
 export interface Step {
-  emoji: string;
+  icon: IconKey;
   title: string;
   text: string;
 }
 export interface CaseStudy {
-  emoji: string;
+  icon: IconKey;
   tag: string;
   title: string;
   text: string;
   metric: string;
-  accent: AccentKey;
 }
 export interface Testimonial {
   quote: string;
   name: string;
   role: string;
-  accent: AccentKey;
-}
-export interface Plan {
-  name: string;
-  price: string;
-  period: string;
-  features: string[];
-  cta: string;
-  highlighted?: boolean;
-  badge?: string;
 }
 export interface Stat {
   value: string;
   label: string;
 }
-
-export type AccentKey = "orange" | "mint" | "sky" | "lavender" | "pink" | "yellow";
+export interface Faq {
+  q: string;
+  a: string;
+}
 
 export interface Content {
   dir: "ltr" | "rtl";
@@ -63,13 +54,15 @@ export interface Content {
   };
   hero: {
     badge: string;
-    titleLine1: string;
-    titleHighlight: string;
-    titleLine2: string;
+    titlePre: string;
+    titleMark: string; // word inside the orange marker box
+    titlePost: string;
     subtitle: string;
     ctaPrimary: string;
     ctaSecondary: string;
-    stats: Stat[];
+    worksWithLabel: string;
+    tools: string[];
+    mockup: { title: string; steps: string[] };
   };
   services: {
     eyebrow: string;
@@ -94,7 +87,7 @@ export interface Content {
     eyebrow: string;
     title: string;
     subtitle: string;
-    cards: IconCard[];
+    tools: string[];
   };
   testimonials: {
     eyebrow: string;
@@ -102,11 +95,11 @@ export interface Content {
     subtitle: string;
     items: Testimonial[];
   };
-  pricing: {
+  faq: {
     eyebrow: string;
     title: string;
     subtitle: string;
-    plans: Plan[];
+    items: Faq[];
   };
   stats: {
     title: string;
@@ -147,118 +140,97 @@ export interface Content {
   };
 }
 
+const TOOLS = ["GoHighLevel", "n8n", "Make", "OpenAI", "Claude Code", "Claude"];
+
 const en: Content = {
   dir: "ltr",
   langLabel: "العربية",
   nav: {
     links: [
-      { label: "What We Build", href: "#services" },
-      { label: "How It Works", href: "#how" },
+      { label: "Services", href: "#services" },
+      { label: "How We Work", href: "#how" },
       { label: "Results", href: "#cases" },
-      { label: "Pricing", href: "#pricing" },
+      { label: "FAQ", href: "#faq" },
     ],
-    cta: "Get the Free PDF",
+    cta: "Get the Free Guide",
   },
   hero: {
-    badge: "🚀 Free AI Playbook for Companies",
-    titleLine1: "Build AI That",
-    titleHighlight: "Actually Ships",
-    titleLine2: "for your business.",
+    badge: "AI strategy & build for your business",
+    titlePre: "We design & build AI",
+    titleMark: "inside",
+    titlePost: "your business — from strategy to launch.",
     subtitle:
-      "We design, build and deploy production-grade AI agents, chatbots and automations powered by Claude — turning your workflows into measurable results in weeks, not months.",
-    ctaPrimary: "Get the Free PDF",
-    ctaSecondary: "See How It Works",
-    stats: [
-      { value: "40+", label: "AI Systems Shipped" },
-      { value: "3x", label: "Avg. Faster Ops" },
-      { value: "4.9/5", label: "Client Rating" },
-      { value: "2 wks", label: "To First Launch" },
-    ],
+      "We don't sell subscriptions. We sit with you, understand your operations, set an AI strategy, then build the custom tools and agents ourselves — ready to work in two weeks.",
+    ctaPrimary: "Get the Free Guide",
+    ctaSecondary: "How We Work",
+    worksWithLabel: "Works with",
+    tools: TOOLS,
+    mockup: {
+      title: "your-ai-roadmap.pdf",
+      steps: ["Map your operations", "Design the AI strategy", "Build & launch the agents"],
+    },
   },
   services: {
-    eyebrow: "What We Build 🤖",
+    eyebrow: "Services",
     title: "AI That Does Real Work",
-    subtitle: "Pick the building blocks your business needs — we ship them production-ready.",
+    subtitle: "We build the systems your business actually needs — production-ready, owned by you.",
     cards: [
-      { emoji: "🧠", title: "AI Agents", text: "Autonomous agents that handle multi-step tasks end-to-end.", accent: "orange" },
-      { emoji: "💬", title: "Smart Chatbots", text: "Support & sales bots that actually understand your customers.", accent: "sky" },
-      { emoji: "⚙️", title: "Workflow Automation", text: "Kill repetitive work — connect your tools and let AI run it.", accent: "mint" },
-      { emoji: "📚", title: "RAG & Knowledge", text: "Chat with your docs, policies and data — accurate and cited.", accent: "lavender" },
-      { emoji: "🔌", title: "Integrations", text: "Plug AI into your CRM, ERP, Slack, WhatsApp and more.", accent: "pink" },
-      { emoji: "📊", title: "AI Analytics", text: "Turn raw data into insights and decisions, automatically.", accent: "yellow" },
+      { icon: "agent", title: "AI Agents", text: "Autonomous agents that handle multi-step tasks end-to-end." },
+      { icon: "chat", title: "Smart Assistants", text: "Support & sales assistants that truly understand your customers." },
+      { icon: "automation", title: "Workflow Automation", text: "Kill repetitive work — connect your tools and let AI run them." },
+      { icon: "knowledge", title: "Knowledge & RAG", text: "Chat with your docs, policies and data — accurate and sourced." },
+      { icon: "plug", title: "Integrations", text: "Plug AI into your CRM, ERP, WhatsApp, Slack and more." },
+      { icon: "analytics", title: "AI Analytics", text: "Turn raw data into insights and decisions, automatically." },
     ],
   },
   how: {
-    eyebrow: "How We Work 🛠️",
-    title: "From Idea to Launch in 3 Steps",
-    subtitle: "A simple, proven process to get AI into your business fast.",
+    eyebrow: "How We Work",
+    title: "From Strategy to Launch in 3 Steps",
+    subtitle: "A clear, hands-on process to get AI working inside your business fast.",
     steps: [
-      { emoji: "🔎", title: "Discover & Scope", text: "We map your workflows and find the highest-ROI AI opportunity." },
-      { emoji: "⚡", title: "Build & Integrate", text: "We design, build and wire the solution into your existing tools." },
-      { emoji: "🚀", title: "Launch & Scale", text: "We deploy, measure results and keep improving it over time." },
+      { icon: "discover", title: "Discover & Strategy", text: "We map your operations and pinpoint the highest-ROI AI opportunity." },
+      { icon: "build", title: "Build & Integrate", text: "We design and build the custom tools, then wire them into your stack." },
+      { icon: "launch", title: "Launch & Scale", text: "We deploy, measure real results and keep improving over time." },
     ],
   },
   cases: {
-    eyebrow: "Results 🏆",
+    eyebrow: "Results",
     title: "Outcomes, Not Demos",
-    subtitle: "Real AI systems we've shipped for real companies.",
+    subtitle: "Real AI systems we've built and shipped for real companies.",
     items: [
-      { emoji: "🎧", tag: "Support", title: "AI Support Desk", text: "Handled 70% of tickets automatically for a SaaS company.", metric: "-62% response time", accent: "sky" },
-      { emoji: "🛒", tag: "E-commerce", title: "Sales Concierge Bot", text: "WhatsApp shopping assistant that recommends and closes.", metric: "+31% conversions", accent: "pink" },
-      { emoji: "📑", tag: "Operations", title: "Document Automation", text: "Auto-extracts and routes data from thousands of invoices.", metric: "12 hrs/week saved", accent: "mint" },
+      { icon: "support", tag: "Support", title: "AI Support Desk", text: "Handled 70% of tickets automatically for a SaaS company.", metric: "-62% response time" },
+      { icon: "commerce", tag: "E-commerce", title: "Sales Concierge", text: "A WhatsApp shopping assistant that recommends and closes.", metric: "+31% conversions" },
+      { icon: "ops", tag: "Operations", title: "Document Automation", text: "Auto-extracts and routes data from thousands of invoices.", metric: "12 hrs/week saved" },
     ],
-    cardCta: "Get the Playbook",
+    cardCta: "Get the Guide",
   },
   tech: {
-    eyebrow: "Our Stack ⚙️",
-    title: "Built on the Best AI Tooling",
-    subtitle: "We use the most capable models and frameworks — so you don't have to choose.",
-    cards: [
-      { emoji: "🧩", title: "Claude (Anthropic)", text: "Frontier reasoning for agents & assistants.", accent: "orange" },
-      { emoji: "🖥️", title: "Claude Code", text: "We ship custom AI apps & agents fast.", accent: "lavender" },
-      { emoji: "🔗", title: "Supabase", text: "Auth, database & vectors for AI apps.", accent: "mint" },
-      { emoji: "▲", title: "Next.js / Vercel", text: "Fast, scalable production frontends.", accent: "sky" },
-    ],
+    eyebrow: "Our Toolbox",
+    title: "Built With the Tools You Already Trust",
+    subtitle: "We work hands-on with the platforms and models that fit your business.",
+    tools: TOOLS,
   },
   testimonials: {
-    eyebrow: "What Clients Say 💬",
-    title: "Loved by Teams That Ship",
+    eyebrow: "What Clients Say",
+    title: "Trusted by Teams That Ship",
     subtitle: "Thousands of hours saved across companies of every size.",
     items: [
-      { quote: "They shipped our AI support agent in two weeks. It now handles most of our inbound — our team finally focuses on hard problems.", name: "Sara M.", role: "COO, SaaS Startup", accent: "sky" },
-      { quote: "The automation alone pays for itself every month. Clear process, real results, zero hype.", name: "Omar K.", role: "Operations Lead", accent: "mint" },
-      { quote: "Best AI partner we've worked with. They understood our business before writing a line of code.", name: "Lina H.", role: "Founder, Retail", accent: "pink" },
-      { quote: "Our WhatsApp bot increased conversions in the first month. Smooth, fast and reliable.", name: "Yousef A.", role: "Head of Growth", accent: "lavender" },
+      { quote: "They built our AI support agent in two weeks. It now handles most of our inbound — our team finally focuses on hard problems.", name: "Sara M.", role: "COO, SaaS Startup" },
+      { quote: "The automation alone pays for itself every month. Clear process, real results, zero hype.", name: "Omar K.", role: "Operations Lead" },
+      { quote: "Best AI partner we've worked with. They understood our business before writing a line of code.", name: "Lina H.", role: "Founder, Retail" },
+      { quote: "Our WhatsApp assistant increased conversions in the first month. Smooth, fast and reliable.", name: "Yousef A.", role: "Head of Growth" },
     ],
   },
-  pricing: {
-    eyebrow: "Engagements 💼",
-    title: "A Plan for Every Stage",
-    subtitle: "Start small or go all-in — every plan ships real, working AI.",
-    plans: [
-      {
-        name: "Starter",
-        price: "$1.5k",
-        period: "/ project",
-        features: ["1 AI use-case", "Chatbot or automation", "Core integration", "2-week delivery", "30 days support"],
-        cta: "Get the Free PDF",
-      },
-      {
-        name: "Growth",
-        price: "$4.9k",
-        period: "/ project",
-        features: ["Up to 3 AI use-cases", "Custom AI agent", "Multiple integrations", "Analytics dashboard", "90 days support", "Priority delivery"],
-        cta: "Get the Free PDF",
-        highlighted: true,
-        badge: "Most Popular",
-      },
-      {
-        name: "Enterprise",
-        price: "Custom",
-        period: "",
-        features: ["Unlimited use-cases", "Dedicated AI team", "Full system integration", "SLA & security review", "Ongoing optimization", "Training & handover"],
-        cta: "Talk to Us",
-      },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Questions, Answered",
+    subtitle: "Everything you need to know before we start.",
+    items: [
+      { q: "Do you sell subscriptions or a SaaS product?", a: "No. We build custom AI tools and agents that you own. We sit with you, design the strategy, and ship the systems your business actually needs." },
+      { q: "How long does it take?", a: "Most first builds are ready to work within two weeks. We start with the highest-ROI use-case so you see value fast." },
+      { q: "What exactly do you build?", a: "AI agents, smart assistants, workflow automations, knowledge/RAG systems and integrations into your existing tools (CRM, WhatsApp, Slack, and more)." },
+      { q: "Do we own what you build?", a: "Yes. The tools, agents and integrations are yours — built into your accounts and infrastructure, with a clean handover." },
+      { q: "Which tools and models do you use?", a: "We work hands-on with GoHighLevel, n8n, Make, OpenAI, Claude and Claude Code — choosing whatever fits your business best." },
     ],
   },
   stats: {
@@ -266,28 +238,28 @@ const en: Content = {
     subtitle: "We obsess over outcomes — here's what working with us looks like.",
     items: [
       { value: "98%", label: "Client Retention" },
-      { value: "4.9★", label: "Average Rating" },
+      { value: "4.9", label: "Average Rating" },
       { value: "40+", label: "AI Systems Live" },
       { value: "3x", label: "Faster Operations" },
     ],
   },
   finalCta: {
-    badge: "🎁 100% Free — No Strings",
-    title: "Get the Free AI Playbook for Companies",
+    badge: "100% free — no strings",
+    title: "Get the Free AI Guide for Companies",
     subtitle: "The exact framework we use to find, build and ship high-ROI AI. Download it now.",
-    cta: "Download the Free PDF",
+    cta: "Download the Free Guide",
   },
   footer: {
-    tagline: "We help companies build AI that ships. Real systems, real results — powered by Claude.",
+    tagline: "We design and build AI inside your business — real systems, real results, owned by you.",
     columns: [
-      { title: "Company", links: [{ label: "About", href: "#" }, { label: "Results", href: "#cases" }, { label: "Pricing", href: "#pricing" }, { label: "Contact", href: "#" }] },
-      { title: "Services", links: [{ label: "AI Agents", href: "#services" }, { label: "Chatbots", href: "#services" }, { label: "Automation", href: "#services" }, { label: "Integrations", href: "#services" }] },
-      { title: "Resources", links: [{ label: "Free Playbook", href: "#" }, { label: "Blog", href: "#" }, { label: "FAQ", href: "#" }, { label: "Privacy", href: "#" }] },
+      { title: "Company", links: [{ label: "Services", href: "#services" }, { label: "How We Work", href: "#how" }, { label: "Results", href: "#cases" }, { label: "FAQ", href: "#faq" }] },
+      { title: "Services", links: [{ label: "AI Agents", href: "#services" }, { label: "Assistants", href: "#services" }, { label: "Automation", href: "#services" }, { label: "Integrations", href: "#services" }] },
+      { title: "Resources", links: [{ label: "Free Guide", href: "#" }, { label: "FAQ", href: "#faq" }, { label: "Privacy", href: "#" }] },
     ],
     rights: "All rights reserved.",
   },
   modal: {
-    title: "Grab Your Free AI Playbook 🎁",
+    title: "Grab Your Free AI Guide",
     subtitle: "Tell us where to send it and download instantly.",
     nameLabel: "Full Name",
     namePlaceholder: "e.g. Sara Ahmed",
@@ -295,9 +267,9 @@ const en: Content = {
     emailPlaceholder: "you@company.com",
     companyLabel: "Company Website or Social Link",
     companyPlaceholder: "https://yourcompany.com",
-    submit: "Download the PDF",
+    submit: "Download the Guide",
     submitting: "Preparing your file…",
-    successTitle: "You're all set! 🎉",
+    successTitle: "You're all set",
     successText: "Your download should start automatically. Check your downloads folder.",
     downloadAgain: "Download again",
     close: "Close",
@@ -314,113 +286,90 @@ const ar: Content = {
   langLabel: "English",
   nav: {
     links: [
-      { label: "ماذا نبني", href: "#services" },
+      { label: "الخدمات", href: "#services" },
       { label: "كيف نعمل", href: "#how" },
-      { label: "النتائج", href: "#cases" },
-      { label: "الأسعار", href: "#pricing" },
+      { label: "نتائج", href: "#cases" },
+      { label: "الأسئلة", href: "#faq" },
     ],
-    cta: "احصل على الملف مجاناً",
+    cta: "احصل على الدليل مجاناً",
   },
   hero: {
-    badge: "🚀 دليل الذكاء الاصطناعي المجاني للشركات",
-    titleLine1: "نبني ذكاءً اصطناعياً",
-    titleHighlight: "يعمل فعلاً",
-    titleLine2: "لأعمال شركتك.",
+    badge: "استشارة وبناء AI لعملك",
+    titlePre: "نُصمّم ونبني الذكاء الاصطناعي",
+    titleMark: "داخل",
+    titlePost: "عملك — من الاستراتيجية إلى الإطلاق.",
     subtitle:
-      "نصمّم ونبني ونطلق وكلاء ذكاء اصطناعي وروبوتات محادثة وأتمتة جاهزة للإنتاج مدعومة بـ Claude — نحوّل سير عملك إلى نتائج ملموسة خلال أسابيع، لا شهور.",
-    ctaPrimary: "احصل على الملف مجاناً",
-    ctaSecondary: "شاهد كيف نعمل",
-    stats: [
-      { value: "+40", label: "نظام ذكاء اصطناعي" },
-      { value: "3x", label: "أسرع في العمليات" },
-      { value: "4.9/5", label: "تقييم العملاء" },
-      { value: "أسبوعان", label: "حتى أول إطلاق" },
-    ],
+      "لا نبيع اشتراكات. نجلس معك، نفهم عملياتك، نضع استراتيجية AI، ثم نبني الأدوات والوكلاء المخصّصة بأنفسنا — جاهزة للعمل خلال أسبوعين.",
+    ctaPrimary: "احصل على الدليل مجاناً",
+    ctaSecondary: "كيف نعمل",
+    worksWithLabel: "يعمل مع",
+    tools: TOOLS,
+    mockup: {
+      title: "خارطة-الذكاء.pdf",
+      steps: ["نحلّل عملياتك", "نضع استراتيجية الذكاء", "نبني ونطلق الوكلاء"],
+    },
   },
   services: {
-    eyebrow: "ماذا نبني 🤖",
+    eyebrow: "الخدمات",
     title: "ذكاء اصطناعي يؤدي عملاً حقيقياً",
-    subtitle: "اختر اللبنات التي يحتاجها عملك — ونحن نسلّمها جاهزة للإنتاج.",
+    subtitle: "نبني الأنظمة التي يحتاجها عملك فعلاً — جاهزة للإنتاج ومملوكة لك.",
     cards: [
-      { emoji: "🧠", title: "وكلاء ذكاء اصطناعي", text: "وكلاء مستقلون ينفّذون المهام المتعددة من البداية للنهاية.", accent: "orange" },
-      { emoji: "💬", title: "روبوتات محادثة ذكية", text: "روبوتات دعم ومبيعات تفهم عملاءك حقاً.", accent: "sky" },
-      { emoji: "⚙️", title: "أتمتة سير العمل", text: "تخلّص من العمل المتكرر — اربط أدواتك ودع الذكاء يديرها.", accent: "mint" },
-      { emoji: "📚", title: "RAG والمعرفة", text: "تحدّث مع مستنداتك وسياساتك وبياناتك — بدقة ومصادر.", accent: "lavender" },
-      { emoji: "🔌", title: "التكاملات", text: "اربط الذكاء بنظام CRM وERP وSlack وWhatsApp وغيرها.", accent: "pink" },
-      { emoji: "📊", title: "تحليلات ذكية", text: "حوّل البيانات الخام إلى رؤى وقرارات تلقائياً.", accent: "yellow" },
+      { icon: "agent", title: "وكلاء ذكاء اصطناعي", text: "وكلاء مستقلون ينفّذون المهام المتعددة من البداية للنهاية." },
+      { icon: "chat", title: "مساعدون أذكياء", text: "مساعدو دعم ومبيعات يفهمون عملاءك حقاً." },
+      { icon: "automation", title: "أتمتة سير العمل", text: "تخلّص من العمل المتكرر — اربط أدواتك ودع الذكاء يديرها." },
+      { icon: "knowledge", title: "المعرفة وRAG", text: "تحدّث مع مستنداتك وسياساتك وبياناتك — بدقة ومصادر." },
+      { icon: "plug", title: "التكاملات", text: "اربط الذكاء بنظام CRM وERP وWhatsApp وSlack وغيرها." },
+      { icon: "analytics", title: "تحليلات ذكية", text: "حوّل البيانات الخام إلى رؤى وقرارات تلقائياً." },
     ],
   },
   how: {
-    eyebrow: "كيف نعمل 🛠️",
-    title: "من الفكرة إلى الإطلاق في 3 خطوات",
-    subtitle: "عملية بسيطة ومجرّبة لإدخال الذكاء الاصطناعي إلى عملك بسرعة.",
+    eyebrow: "كيف نعمل",
+    title: "من الاستراتيجية إلى الإطلاق في 3 خطوات",
+    subtitle: "عملية واضحة وعملية لإدخال الذكاء داخل عملك بسرعة.",
     steps: [
-      { emoji: "🔎", title: "الاستكشاف والتحديد", text: "نحلّل سير عملك ونحدّد الفرصة الأعلى عائداً." },
-      { emoji: "⚡", title: "البناء والتكامل", text: "نصمّم ونبني الحل ونربطه بأدواتك الحالية." },
-      { emoji: "🚀", title: "الإطلاق والتوسّع", text: "نطلق الحل ونقيس النتائج ونطوّره باستمرار." },
+      { icon: "discover", title: "الاستكشاف والاستراتيجية", text: "نحلّل عملياتك ونحدّد الفرصة الأعلى عائداً." },
+      { icon: "build", title: "البناء والتكامل", text: "نصمّم ونبني الأدوات المخصّصة ثم نربطها بأنظمتك." },
+      { icon: "launch", title: "الإطلاق والتوسّع", text: "نطلق الحل ونقيس النتائج الحقيقية ونطوّره باستمرار." },
     ],
   },
   cases: {
-    eyebrow: "النتائج 🏆",
+    eyebrow: "النتائج",
     title: "نتائج حقيقية لا مجرّد عروض",
-    subtitle: "أنظمة ذكاء اصطناعي فعلية أطلقناها لشركات حقيقية.",
+    subtitle: "أنظمة ذكاء اصطناعي فعلية بنيناها وأطلقناها لشركات حقيقية.",
     items: [
-      { emoji: "🎧", tag: "الدعم", title: "مكتب دعم ذكي", text: "عالج 70% من التذاكر تلقائياً لشركة برمجيات.", metric: "-62% زمن الاستجابة", accent: "sky" },
-      { emoji: "🛒", tag: "التجارة", title: "مساعد مبيعات", text: "مساعد تسوّق على واتساب يوصي ويُغلق الصفقات.", metric: "+31% تحويلات", accent: "pink" },
-      { emoji: "📑", tag: "العمليات", title: "أتمتة المستندات", text: "يستخرج ويوجّه البيانات من آلاف الفواتير تلقائياً.", metric: "12 ساعة/أسبوع موفّرة", accent: "mint" },
+      { icon: "support", tag: "الدعم", title: "مكتب دعم ذكي", text: "عالج 70% من التذاكر تلقائياً لشركة برمجيات.", metric: "-62% زمن الاستجابة" },
+      { icon: "commerce", tag: "التجارة", title: "مساعد مبيعات", text: "مساعد تسوّق على واتساب يوصي ويُغلق الصفقات.", metric: "+31% تحويلات" },
+      { icon: "ops", tag: "العمليات", title: "أتمتة المستندات", text: "يستخرج ويوجّه البيانات من آلاف الفواتير تلقائياً.", metric: "12 ساعة/أسبوع موفّرة" },
     ],
     cardCta: "احصل على الدليل",
   },
   tech: {
-    eyebrow: "أدواتنا ⚙️",
-    title: "مبنيّ على أفضل أدوات الذكاء",
-    subtitle: "نستخدم أقوى النماذج والأطر — حتى لا تضطر أنت للاختيار.",
-    cards: [
-      { emoji: "🧩", title: "Claude (Anthropic)", text: "تفكير متقدّم للوكلاء والمساعدين.", accent: "orange" },
-      { emoji: "🖥️", title: "Claude Code", text: "نبني تطبيقات ووكلاء ذكاء مخصّصين بسرعة.", accent: "lavender" },
-      { emoji: "🔗", title: "Supabase", text: "مصادقة وقاعدة بيانات ومتجهات لتطبيقات الذكاء.", accent: "mint" },
-      { emoji: "▲", title: "Next.js / Vercel", text: "واجهات إنتاج سريعة وقابلة للتوسّع.", accent: "sky" },
-    ],
+    eyebrow: "أدواتنا",
+    title: "مبنيّ بالأدوات التي تثق بها أصلاً",
+    subtitle: "نعمل يداً بيد مع المنصّات والنماذج التي تناسب عملك.",
+    tools: TOOLS,
   },
   testimonials: {
-    eyebrow: "آراء العملاء 💬",
-    title: "محبوب من الفرق التي تُنجز",
+    eyebrow: "آراء العملاء",
+    title: "موثوق من الفرق التي تُنجز",
     subtitle: "آلاف الساعات الموفّرة لشركات بمختلف أحجامها.",
     items: [
-      { quote: "أطلقوا وكيل الدعم خلال أسبوعين، وأصبح يعالج معظم الطلبات الواردة — وأخيراً يركّز فريقنا على المهم.", name: "سارة م.", role: "مديرة العمليات، شركة برمجيات", accent: "sky" },
-      { quote: "الأتمتة وحدها تغطّي تكلفتها كل شهر. عملية واضحة ونتائج حقيقية بلا مبالغة.", name: "عمر ك.", role: "مدير العمليات", accent: "mint" },
-      { quote: "أفضل شريك ذكاء اصطناعي تعاملنا معه. فهموا عملنا قبل كتابة سطر واحد من الكود.", name: "لينا ح.", role: "مؤسِّسة، تجزئة", accent: "pink" },
-      { quote: "روبوت واتساب رفع التحويلات في الشهر الأول. سلس وسريع وموثوق.", name: "يوسف أ.", role: "مدير النمو", accent: "lavender" },
+      { quote: "بنوا وكيل الدعم خلال أسبوعين، وأصبح يعالج معظم الطلبات الواردة — وأخيراً يركّز فريقنا على المهم.", name: "سارة م.", role: "مديرة العمليات، شركة برمجيات" },
+      { quote: "الأتمتة وحدها تغطّي تكلفتها كل شهر. عملية واضحة ونتائج حقيقية بلا مبالغة.", name: "عمر ك.", role: "مدير العمليات" },
+      { quote: "أفضل شريك ذكاء اصطناعي تعاملنا معه. فهموا عملنا قبل كتابة سطر واحد من الكود.", name: "لينا ح.", role: "مؤسِّسة، تجزئة" },
+      { quote: "مساعد واتساب رفع التحويلات في الشهر الأول. سلس وسريع وموثوق.", name: "يوسف أ.", role: "مدير النمو" },
     ],
   },
-  pricing: {
-    eyebrow: "الباقات 💼",
-    title: "باقة لكل مرحلة",
-    subtitle: "ابدأ صغيراً أو انطلق بالكامل — كل باقة تُسلّم ذكاءً يعمل فعلاً.",
-    plans: [
-      {
-        name: "البداية",
-        price: "$1.5k",
-        period: "/ مشروع",
-        features: ["حالة استخدام واحدة", "روبوت محادثة أو أتمتة", "تكامل أساسي", "تسليم خلال أسبوعين", "دعم 30 يوماً"],
-        cta: "احصل على الملف مجاناً",
-      },
-      {
-        name: "النمو",
-        price: "$4.9k",
-        period: "/ مشروع",
-        features: ["حتى 3 حالات استخدام", "وكيل ذكاء مخصّص", "تكاملات متعددة", "لوحة تحليلات", "دعم 90 يوماً", "أولوية في التسليم"],
-        cta: "احصل على الملف مجاناً",
-        highlighted: true,
-        badge: "الأكثر طلباً",
-      },
-      {
-        name: "المؤسسات",
-        price: "حسب الطلب",
-        period: "",
-        features: ["حالات استخدام غير محدودة", "فريق ذكاء مخصّص", "تكامل كامل للأنظمة", "اتفاقية مستوى خدمة وأمان", "تحسين مستمر", "تدريب وتسليم"],
-        cta: "تواصل معنا",
-      },
+  faq: {
+    eyebrow: "الأسئلة",
+    title: "إجابات لأسئلتك",
+    subtitle: "كل ما تحتاج معرفته قبل أن نبدأ.",
+    items: [
+      { q: "هل تبيعون اشتراكات أو منتج SaaS؟", a: "لا. نبني أدوات ووكلاء ذكاء اصطناعي مخصّصة تملكها أنت. نجلس معك، نضع الاستراتيجية، ونبني الأنظمة التي يحتاجها عملك فعلاً." },
+      { q: "كم يستغرق الأمر؟", a: "معظم الإصدارات الأولى تكون جاهزة للعمل خلال أسبوعين. نبدأ بحالة الاستخدام الأعلى عائداً لترى القيمة بسرعة." },
+      { q: "ماذا تبنون بالضبط؟", a: "وكلاء ذكاء، مساعدين أذكياء، أتمتة لسير العمل، أنظمة معرفة/RAG، وتكاملات مع أدواتك الحالية (CRM، واتساب، Slack وغيرها)." },
+      { q: "هل نملك ما تبنونه؟", a: "نعم. الأدوات والوكلاء والتكاملات ملك لك — مبنية داخل حساباتك وبنيتك التحتية مع تسليم واضح." },
+      { q: "ما الأدوات والنماذج التي تستخدمونها؟", a: "نعمل يداً بيد مع GoHighLevel وn8n وMake وOpenAI وClaude وClaude Code — نختار ما يناسب عملك." },
     ],
   },
   stats: {
@@ -428,28 +377,28 @@ const ar: Content = {
     subtitle: "نهتمّ بالنتائج قبل كل شيء — هكذا يبدو العمل معنا.",
     items: [
       { value: "98%", label: "احتفاظ بالعملاء" },
-      { value: "4.9★", label: "متوسط التقييم" },
+      { value: "4.9", label: "متوسط التقييم" },
       { value: "+40", label: "نظام ذكاء فعّال" },
       { value: "3x", label: "أسرع في العمليات" },
     ],
   },
   finalCta: {
-    badge: "🎁 مجاني 100% — بلا التزامات",
+    badge: "مجاني 100% — بلا التزامات",
     title: "احصل على دليل الذكاء الاصطناعي المجاني للشركات",
     subtitle: "نفس الإطار الذي نستخدمه لاكتشاف وبناء وإطلاق ذكاء عالي العائد. حمّله الآن.",
-    cta: "حمّل الملف مجاناً",
+    cta: "حمّل الدليل مجاناً",
   },
   footer: {
-    tagline: "نساعد الشركات على بناء ذكاء اصطناعي يعمل فعلاً. أنظمة حقيقية ونتائج حقيقية — مدعومة بـ Claude.",
+    tagline: "نُصمّم ونبني الذكاء الاصطناعي داخل عملك — أنظمة حقيقية ونتائج حقيقية تملكها أنت.",
     columns: [
-      { title: "الشركة", links: [{ label: "من نحن", href: "#" }, { label: "النتائج", href: "#cases" }, { label: "الأسعار", href: "#pricing" }, { label: "تواصل", href: "#" }] },
-      { title: "الخدمات", links: [{ label: "وكلاء ذكاء", href: "#services" }, { label: "روبوتات محادثة", href: "#services" }, { label: "أتمتة", href: "#services" }, { label: "تكاملات", href: "#services" }] },
-      { title: "مصادر", links: [{ label: "الدليل المجاني", href: "#" }, { label: "المدونة", href: "#" }, { label: "الأسئلة الشائعة", href: "#" }, { label: "الخصوصية", href: "#" }] },
+      { title: "الشركة", links: [{ label: "الخدمات", href: "#services" }, { label: "كيف نعمل", href: "#how" }, { label: "نتائج", href: "#cases" }, { label: "الأسئلة", href: "#faq" }] },
+      { title: "الخدمات", links: [{ label: "وكلاء ذكاء", href: "#services" }, { label: "مساعدون", href: "#services" }, { label: "أتمتة", href: "#services" }, { label: "تكاملات", href: "#services" }] },
+      { title: "مصادر", links: [{ label: "الدليل المجاني", href: "#" }, { label: "الأسئلة", href: "#faq" }, { label: "الخصوصية", href: "#" }] },
     ],
     rights: "جميع الحقوق محفوظة.",
   },
   modal: {
-    title: "احصل على دليل الذكاء المجاني 🎁",
+    title: "احصل على دليل الذكاء المجاني",
     subtitle: "أخبرنا أين نرسله وحمّله فوراً.",
     nameLabel: "الاسم الكامل",
     namePlaceholder: "مثال: سارة أحمد",
@@ -457,9 +406,9 @@ const ar: Content = {
     emailPlaceholder: "you@company.com",
     companyLabel: "رابط موقع الشركة أو حساب التواصل",
     companyPlaceholder: "https://yourcompany.com",
-    submit: "حمّل الملف",
+    submit: "حمّل الدليل",
     submitting: "نجهّز ملفك…",
-    successTitle: "تم! 🎉",
+    successTitle: "تم بنجاح",
     successText: "سيبدأ التحميل تلقائياً. تحقّق من مجلد التنزيلات.",
     downloadAgain: "حمّل مرة أخرى",
     close: "إغلاق",

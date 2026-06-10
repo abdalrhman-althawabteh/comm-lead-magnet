@@ -5,7 +5,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { CaseStudies } from "@/components/CaseStudies";
 import { TechStack } from "@/components/TechStack";
 import { Testimonials } from "@/components/Testimonials";
-import { Pricing } from "@/components/Pricing";
+import { FAQ } from "@/components/FAQ";
 import { StatsBand } from "@/components/StatsBand";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
@@ -21,7 +21,7 @@ export default function Home() {
         <CaseStudies />
         <TechStack />
         <Testimonials />
-        <Pricing />
+        <FAQ />
         <StatsBand />
         <FinalCTA />
       </main>

@@ -1,61 +1,48 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Design tokens — playful "KiddoLearn"-style palette, AI theme
+   Leads Alchemy — orange / ink / cream design system
    ============================================================ */
 :root {
-  --background: #fffaf2;
-  --foreground: #2b2740;
+  --background: #fbf8f3;
+  --cream: #fbf8f3;
+  --foreground: #1c1813;
+  --ink: #17150f;
 
-  /* Brand accents */
-  --orange: #ff7a3d;
-  --orange-deep: #f25c1a;
-  --yellow: #ffc94d;
-  --mint: #34d4ac;
-  --sky: #59a6f6;
-  --lavender: #a78bfa;
-  --pink: #ff8fb1;
-
-  /* Pastel section backgrounds */
-  --mint-soft: #e6fbf4;
-  --sky-soft: #e8f2ff;
-  --lavender-soft: #f1ecff;
-  --peach-soft: #fff1e6;
-  --pink-soft: #ffeef4;
-  --yellow-soft: #fff7e0;
+  /* Brand */
+  --orange: #f2622a;
+  --orange-deep: #d94e18;
+  --orange-soft: #fdeee6;
 
   --card: #ffffff;
-  --border-soft: #f0e7da;
-  --shadow-soft: 0 18px 40px -18px rgba(43, 39, 64, 0.25);
-  --shadow-pop: 0 12px 0 0 rgba(43, 39, 64, 0.08);
+  --border-ink: rgba(23, 21, 15, 0.12);
+  --border-soft: #ece4d8;
+
+  --shadow-soft: 0 18px 44px -22px rgba(28, 24, 19, 0.28);
+  --shadow-hard: 4px 4px 0 0 var(--ink);
+  --grid-line: rgba(23, 21, 15, 0.045);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-cream: var(--cream);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
 
   --color-orange: var(--orange);
   --color-orange-deep: var(--orange-deep);
-  --color-yellow: var(--yellow);
-  --color-mint: var(--mint);
-  --color-sky: var(--sky);
-  --color-lavender: var(--lavender);
-  --color-pink: var(--pink);
-
-  --color-mint-soft: var(--mint-soft);
-  --color-sky-soft: var(--sky-soft);
-  --color-lavender-soft: var(--lavender-soft);
-  --color-peach-soft: var(--peach-soft);
-  --color-pink-soft: var(--pink-soft);
-  --color-yellow-soft: var(--yellow-soft);
+  --color-orange-soft: var(--orange-soft);
 
   --color-card: var(--card);
+  --color-border-ink: var(--border-ink);
   --color-border-soft: var(--border-soft);
 
-  --font-display: var(--font-fredoka), var(--font-cairo), system-ui, sans-serif;
-  --font-body: var(--font-nunito), var(--font-cairo), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-cairo), system-ui, sans-serif;
+  --font-body: var(--font-jakarta), var(--font-cairo), system-ui, sans-serif;
+  --font-mono: var(--font-mono-tech), ui-monospace, monospace;
 
-  --radius-3xl: 1.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
 }
 
 /* Arabic / RTL: switch the whole type system to Cairo */
@@ -69,10 +56,7 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(1100px 520px at 85% -8%, var(--peach-soft), transparent 60%),
-    radial-gradient(900px 500px at 5% 5%, var(--sky-soft), transparent 55%),
-    var(--background);
+  background: var(--cream);
   color: var(--foreground);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -81,55 +65,69 @@ body {
 .font-display {
   font-family: var(--font-display);
 }
-
-/* Decorative dotted texture used behind some sections */
-.bg-dots {
-  background-image: radial-gradient(rgba(43, 39, 64, 0.06) 1.4px, transparent 1.4px);
-  background-size: 22px 22px;
+.font-mono-tech {
+  font-family: var(--font-mono);
 }
 
-/* Chunky offset shadow look on cards & buttons */
-.shadow-pop {
-  box-shadow: var(--shadow-pop);
+/* Subtle engineering grid texture */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
+
+/* Warm glow used behind the hero */
+.glow-peach {
+  background: radial-gradient(620px 420px at 85% -10%, rgba(242, 98, 42, 0.14), transparent 70%);
+}
+
 .shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+.shadow-hard {
+  box-shadow: var(--shadow-hard);
+}
+
+/* Orange marker-box highlight (used on a hero word) */
+.marker {
+  display: inline-block;
+  background: var(--orange);
+  color: #fff;
+  padding: 0.05em 0.32em;
+  border-radius: 0.6rem;
+  transform: rotate(-1.5deg);
   box-shadow: var(--shadow-soft);
 }
 
 /* Button hover lift */
 .btn-lift {
   transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease,
-    filter 0.18s ease;
+    background-color 0.18s ease, filter 0.18s ease;
 }
 .btn-lift:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 .btn-lift:active {
   transform: translateY(0);
 }
 
-/* Entrance + ambient animations */
+/* Entrance + subtle ambient motion */
 @keyframes floaty {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+  50% { transform: translateY(-8px); }
 }
 @keyframes pop-in {
-  0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+  0% { opacity: 0; transform: translateY(16px) scale(0.98); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
-@keyframes blob {
-  0%, 100% { border-radius: 42% 58% 63% 37% / 42% 44% 56% 58%; }
-  50% { border-radius: 58% 42% 38% 62% / 58% 56% 44% 42%; }
-}
-
-.animate-floaty { animation: floaty 5s ease-in-out infinite; }
-.animate-blob { animation: blob 9s ease-in-out infinite; }
+.animate-floaty { animation: floaty 6s ease-in-out infinite; }
 .pop-in {
   opacity: 0;
   animation: pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-floaty, .animate-blob, .pop-in { animation: none; opacity: 1; }
+  .animate-floaty, .pop-in { animation: none; opacity: 1; }
   html { scroll-behavior: auto; }
 }

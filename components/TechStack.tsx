@@ -1,7 +1,7 @@
 "use client";
 
 import { useApp } from "@/components/LanguageProvider";
-import { Section, SectionHeading, accentBg, accentRing } from "@/components/ui/primitives";
+import { Section, SectionHeading } from "@/components/ui/primitives";
 
 export function TechStack() {
   const { t } = useApp();
@@ -10,18 +10,14 @@ export function TechStack() {
   return (
     <Section id="tech">
       <SectionHeading eyebrow={tech.eyebrow} title={tech.title} subtitle={tech.subtitle} />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {tech.cards.map((c) => (
-          <article
-            key={c.title}
-            className={`flex flex-col items-center rounded-3xl bg-card p-6 text-center ring-2 ${accentRing[c.accent]} shadow-soft transition-transform hover:-translate-y-1.5`}
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        {tech.tools.map((tool) => (
+          <div
+            key={tool}
+            className="flex items-center justify-center rounded-2xl bg-card px-3 py-6 text-center ring-2 ring-ink/10 transition-all hover:-translate-y-1 hover:ring-orange/40"
           >
-            <div className={`grid h-16 w-16 place-items-center rounded-2xl text-3xl ${accentBg[c.accent]}`}>
-              {c.emoji}
-            </div>
-            <h3 className="mt-4 font-display text-lg font-700">{c.title}</h3>
-            <p className="mt-1.5 text-sm text-foreground/60">{c.text}</p>
-          </article>
+            <span className="font-mono-tech text-sm font-500 text-ink/80">{tool}</span>
+          </div>
         ))}
       </div>
     </Section>
