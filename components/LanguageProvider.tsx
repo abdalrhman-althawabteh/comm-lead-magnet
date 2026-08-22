@@ -8,6 +8,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { usePathname } from "next/navigation";
 import { CONTENT, type Content, type Lang } from "@/lib/content";
 import { LeadModal } from "@/components/LeadModal";
 
@@ -27,6 +28,7 @@ export function useApp(): AppContextValue {
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [lang, setLang] = useState<Lang>("en");
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -39,11 +41,16 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     html.dir = t.dir;
   }, [lang, t.dir]);
 
-  // Restore saved preference on first load.
+  // Restore the saved preference, else let the route pick the default.
   useEffect(() => {
     const saved = window.localStorage.getItem("lang");
-    if (saved === "ar" || saved === "en") setLang(saved);
-  }, []);
+    if (saved === "ar" || saved === "en") {
+      setLang(saved);
+      return;
+    }
+    // Plan pages are written for the Arabic audience; the toggle still works.
+    if (pathname?.startsWith("/plans")) setLang("ar");
+  }, [pathname]);
 
   const toggleLang = useCallback(() => {
     setLang((prev) => {

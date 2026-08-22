@@ -26,6 +26,49 @@ npm run dev          # http://localhost:3000
 The page is fully usable immediately — submitting the form serves the PDF even without
 Supabase configured (a warning is logged server-side).
 
+## Plan pages — `/plans/<slug>`
+
+Free roadmap pages used as lead magnets. Each video gets one permanent URL to DM to
+viewers, e.g. **`abdelthawab.com/plans/ai-agency`**. Arabic RTL by default (the audience);
+the language toggle still switches to English. Ungated on purpose — the community is sold
+only in the last section.
+
+### Adding a new plan
+
+1. Copy `lib/plans/ai-agency.ts` to `lib/plans/<your-slug>.ts`. Change `slug` at the
+   bottom — that string becomes the URL: `/plans/<your-slug>`.
+2. Write the `ar` and `en` copy. Every section is one entry in `sections[]`.
+3. Register it in `lib/plans/index.ts`:
+
+   ```ts
+   import { yourPlan } from "./your-slug";
+   export const PLANS: Record<string, Plan> = {
+     [aiAgency.slug]: aiAgency,
+     [yourPlan.slug]: yourPlan,   // <- one line
+   };
+   ```
+
+That's it — the route, the renderers, the progress rail, the OG metadata and the `/plans`
+index all pick it up automatically.
+
+### Section types
+
+Each section declares a `kind` that decides how it renders (see `lib/plans/types.ts`):
+
+| `kind` | Renders |
+|---|---|
+| `cards` | Service/option cards with buyer, problem, result, demo, pitch |
+| `scorecard` | Interactive 1–5 scorecard with a live total and a verdict |
+| `framework` | A rule callout, an `A → B → C` flow, an example, a copyable prompt |
+| `template` | A fill-in template (`[slots]` highlight automatically) plus a wrong/right pair |
+| `tracker` | Quota tiles and a table the reader can download as CSV |
+| `scripts` | An anti-example plus copyable scripts, each with a "why it works" note |
+| `days` | A checkable day-by-day list with a progress bar |
+| `cta` | The dark community panel — the only sell on the page |
+
+Mix and reuse them freely; a plan doesn't need all eight. If a new plan needs a shape none
+of these cover, add a `kind` — don't turn this into a block editor.
+
 ## Editing content
 
 All copy (both languages) lives in **`lib/content.ts`** — one `en` object and one `ar`
@@ -67,14 +110,18 @@ app/
   page.tsx            # assembles all sections
   globals.css         # design tokens, palette, animations
   api/lead/route.ts   # POST: validate (zod) + insert to Supabase
+  plans/page.tsx      # index of all plan pages
+  plans/[slug]/       # the plan pages themselves
 components/
   LanguageProvider.tsx  # lang state + dir flip + global lead-modal mount
   LeadModal.tsx         # the capture form + PDF download trigger
   Navbar, Hero, Services, HowItWorks, CaseStudies, TechStack,
   Testimonials, Pricing, StatsBand, FinalCTA, Footer
   ui/primitives.tsx     # Button, Pill, Section, SectionHeading, accent maps
+  plan/                 # plan-page shell, section renderers, interactive widgets
 lib/
-  content.ts            # EN + AR copy dictionary (edit here)
+  content.ts            # EN + AR copy dictionary for the home page (edit here)
+  plans/                # one file per plan + the slug registry
   supabase/server.ts    # service-role client (server-only)
 supabase/migrations/    # leads table + RLS
 public/lead-magnet.pdf  # placeholder deliverable

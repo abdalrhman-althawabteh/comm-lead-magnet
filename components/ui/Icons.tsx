@@ -23,7 +23,12 @@ export type IconKey =
   | "quote"
   | "plus"
   | "minus"
-  | "spark";
+  | "spark"
+  | "target"
+  | "calendar"
+  | "list"
+  | "users"
+  | "copy";
 
 const paths: Record<IconKey, React.ReactNode> = {
   // ---- Services ----
@@ -145,6 +150,40 @@ const paths: Record<IconKey, React.ReactNode> = {
   plus: <path d="M12 5v14M5 12h14" />,
   minus: <path d="M5 12h14" />,
   spark: <path d="M12 3v6M12 15v6M3 12h6M15 12h6" />,
+
+  // ---- Plan pages ----
+  target: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="4.5" />
+      <circle cx="12" cy="12" r="1" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
+      <path d="M3.5 10h17M8 3.5v3M16 3.5v3" />
+    </>
+  ),
+  list: (
+    <>
+      <path d="M9 7h11M9 12h11M9 17h11" />
+      <path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01" />
+    </>
+  ),
+  users: (
+    <>
+      <circle cx="9.5" cy="8" r="3.5" />
+      <path d="M3 19.5a6.5 6.5 0 0 1 13 0" />
+      <path d="M16.5 5.2a3.5 3.5 0 0 1 0 6.6M18 14.4a6.5 6.5 0 0 1 3 5.1" />
+    </>
+  ),
+  copy: (
+    <>
+      <rect x="9" y="9" width="11.5" height="11.5" rx="3" />
+      <path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-6A3.5 3.5 0 0 0 3 6.5v6A2.5 2.5 0 0 0 5.5 15" />
+    </>
+  ),
 };
 
 export function Icon({
