@@ -26,7 +26,7 @@ const cairo = Cairo({
 
 export const metadata: Metadata = {
   // Absolute base for OG/Twitter images — plan links get pasted into DMs.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://abdelthawab.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.abdthawabteh.com"),
   title: "Leads Alchemy — AI Strategy & Build for Your Business",
   description:
     "We sit with you, map your operations, set an AI strategy, then build the custom tools and agents ourselves — ready in two weeks. Download the free AI guide.",
