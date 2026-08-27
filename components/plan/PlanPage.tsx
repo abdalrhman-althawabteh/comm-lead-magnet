@@ -163,6 +163,29 @@ export function PlanPage({ plan }: { plan: Plan }) {
           </div>
         </section>
 
+        {/* Roadmap. The numbered rail is lg-only, so on a phone this is the only
+            map of the page. Derived from the sections — no data to keep in sync. */}
+        <div className="mx-auto w-full max-w-4xl px-5 pb-5 sm:px-8">
+          <Reveal>
+            <ol className="grid gap-1 rounded-3xl bg-card p-3 ring-2 ring-ink/10 sm:grid-cols-2 sm:gap-1.5 sm:p-4">
+              {c.sections.map((s) => (
+                <li key={s.num}>
+                  <a
+                    href={`#s${s.num}`}
+                    className="flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors hover:bg-orange-soft"
+                  >
+                    <span className="font-mono-tech text-xs font-700 tabular-nums text-orange">
+                      {s.num}
+                    </span>
+                    <Icon name={s.icon} size={17} className="shrink-0 text-ink/35" />
+                    <span className="min-w-0 truncate text-sm font-700">{s.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </div>
+
         {/* Community strip — the early, soft ask. Value is still free below it. */}
         <div className="mx-auto w-full max-w-4xl px-5 pb-4 sm:px-8">
           <Reveal>

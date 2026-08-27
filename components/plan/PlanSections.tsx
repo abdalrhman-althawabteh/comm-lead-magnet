@@ -46,18 +46,16 @@ function SectionShell({
     >
       <div className="mx-auto w-full max-w-4xl px-5 sm:px-8">
         <Reveal>
-          <div className="mb-6 flex items-start gap-3 sm:mb-8 sm:gap-4">
+          <div className="mb-6 flex items-center gap-3 border-b border-ink/10 pb-4 sm:mb-8 sm:gap-4">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-orange-soft text-orange ring-1 ring-orange/20 sm:h-12 sm:w-12">
               <Icon name={s.icon} size={24} />
             </span>
-            <div className="min-w-0">
-              <span className="font-mono-tech text-sm font-500 uppercase tracking-[0.18em] text-orange">
-                {s.num}
-              </span>
-              <h2 className="font-display text-2xl font-800 leading-tight tracking-tight sm:text-4xl">
-                {s.title}
-              </h2>
-            </div>
+            <span className="font-mono-tech shrink-0 rounded-xl bg-ink px-2 py-1 text-xs font-700 tabular-nums text-white">
+              {s.num}
+            </span>
+            <h2 className="min-w-0 font-display text-2xl font-800 leading-tight tracking-tight sm:text-4xl">
+              {s.title}
+            </h2>
           </div>
           {s.intro && (
             <p className="mb-7 text-[0.95rem] text-foreground/65 sm:mb-8 sm:text-lg">{s.intro}</p>
