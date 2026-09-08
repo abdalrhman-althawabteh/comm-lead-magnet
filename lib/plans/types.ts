@@ -45,8 +45,8 @@ export interface FrameworkSection extends Base {
   flow: string[];
   exampleLabel: string;
   example: string;
-  promptLabel: string;
-  prompt: string;
+  promptLabel?: string;
+  prompt?: string;
 }
 
 /** 04 — project → offer: the fill-in template plus a wrong/right pair. */
@@ -88,7 +88,74 @@ export interface DaysSection extends Base {
   closing: string;
 }
 
-/** 08 — the closing sell. */
+/** A sellable service, broken down the way a sales call actually goes. */
+export interface ServiceSection extends Base {
+  kind: "service";
+  labels: {
+    sellAs: string;
+    buyers: string;
+    problem: string;
+    stats: string;
+    build: string;
+    pitch: string;
+    discovery: string;
+    pricing: string;
+    kpi: string;
+    objection: string;
+    answer: string;
+  };
+  sellAs: string;
+  buyers: string;
+  buyersRule?: string;
+  /** The pain in the owner's own words — rendered as a quote. */
+  problem: string;
+  stats: { value: string; text: string }[];
+  statsNote?: string;
+  build: string[];
+  /** The words to say. Copyable. */
+  pitch: string;
+  discovery: string[];
+  /** An optional "say this out loud" box — the line that separates you from everyone else. */
+  callout?: { label: string; text: string };
+  /** An optional secondary list, e.g. mistakes to avoid inside one service. */
+  extraList?: { label: string; items: string[] };
+  pricing: string;
+  kpi: string;
+  objection: { q: string; a: string };
+}
+
+/** Interactive ROI worksheet — the page filled in during a client call. */
+export interface RoiSection extends Base {
+  kind: "roi";
+  fields: {
+    volume: string;
+    lossPct: string;
+    value: string;
+    improvePct: string;
+    fee: string;
+  };
+  results: {
+    lostPerMonth: string;
+    costMonth: string;
+    costYear: string;
+    recovered: string;
+    ret: string;
+  };
+  currency: string;
+  emptyHint: string;
+  /** Checked high → low against the return multiple. */
+  verdicts: { min: number; label: string; tone: "bad" | "mid" | "good" }[];
+  note: string;
+}
+
+/** A plain numbered list of points — mistakes, rules, reminders. */
+export interface PointsSection extends Base {
+  kind: "points";
+  points: { title: string; text: string }[];
+  closing?: string;
+}
+
+/** The closing sell. */
 export interface CtaSection extends Base {
   kind: "cta";
   body: string;
@@ -100,6 +167,9 @@ export interface CtaSection extends Base {
 
 export type PlanSection =
   | CardsSection
+  | ServiceSection
+  | RoiSection
+  | PointsSection
   | ScorecardSection
   | FrameworkSection
   | TemplateSection

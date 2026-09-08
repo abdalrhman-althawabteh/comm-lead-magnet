@@ -2,7 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icons";
-import type { DaysSection, ScorecardSection, TrackerSection } from "@/lib/plans/types";
+import type {
+  DaysSection,
+  RoiSection,
+  ScorecardSection,
+  TrackerSection,
+} from "@/lib/plans/types";
 
 // ============================================================
 // Small client widgets used by the plan sections. One file on purpose —
@@ -383,6 +388,121 @@ export function DayChecklist({ s }: { s: DaysSection }) {
         <span className="font-mono-tech shrink-0 text-sm font-700 text-foreground/55">
           {count}/{s.days.length} {s.progressLabel}
         </span>
+      </div>
+    </div>
+  );
+}
+
+/** The ROI worksheet, live. Fill it in on a call and the numbers move. */
+export function RoiCalculator({ s }: { s: RoiSection }) {
+  const [v, setV] = useState({ volume: "", lossPct: "", value: "", improvePct: "", fee: "" });
+  const n = (k: keyof typeof v) => {
+    const x = parseFloat(v[k].replace(/,/g, ""));
+    return Number.isFinite(x) ? x : 0;
+  };
+
+  const lostPerMonth = (n("volume") * n("lossPct")) / 100;
+  const costMonth = lostPerMonth * n("value");
+  const costYear = costMonth * 12;
+  const recovered = (costYear * n("improvePct")) / 100;
+  const ret = n("fee") > 0 ? recovered / n("fee") : 0;
+
+  // The multiple is the point of the whole worksheet — everything else feeds it.
+  const ready = n("volume") > 0 && n("lossPct") > 0 && n("value") > 0 && n("improvePct") > 0 && n("fee") > 0;
+  const verdict = useMemo(
+    () => [...s.verdicts].sort((a, b) => b.min - a.min).find((x) => ret >= x.min),
+    [s.verdicts, ret]
+  );
+
+  const fmt = (x: number) =>
+    x >= 1000 ? Math.round(x).toLocaleString("en-US") : (Math.round(x * 10) / 10).toString();
+
+  const inputs = [
+    { key: "volume", label: s.fields.volume, suffix: "" },
+    { key: "lossPct", label: s.fields.lossPct, suffix: "%" },
+    { key: "value", label: s.fields.value, suffix: s.currency },
+    { key: "improvePct", label: s.fields.improvePct, suffix: "%" },
+    { key: "fee", label: s.fields.fee, suffix: s.currency },
+  ] as const;
+
+  const rows = [
+    { label: s.results.lostPerMonth, val: fmt(lostPerMonth), unit: "" },
+    { label: s.results.costMonth, val: fmt(costMonth), unit: s.currency },
+    { label: s.results.costYear, val: fmt(costYear), unit: s.currency, strong: true },
+    { label: s.results.recovered, val: fmt(recovered), unit: s.currency },
+  ];
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-2">
+      <div className="rounded-3xl bg-card p-5 ring-2 ring-ink/10 sm:p-6">
+        <div className="flex flex-col gap-3.5">
+          {inputs.map((f) => (
+            <label key={f.key} className="flex flex-col gap-1.5">
+              <span className="text-sm font-700 text-foreground/75">{f.label}</span>
+              <span className="relative flex items-center">
+                <input
+                  inputMode="decimal"
+                  value={v[f.key]}
+                  onChange={(e) =>
+                    setV((prev) => ({ ...prev, [f.key]: e.target.value.replace(/[^\d.,]/g, "") }))
+                  }
+                  placeholder="0"
+                  className="h-12 w-full rounded-xl bg-cream px-4 font-mono-tech text-base ring-2 ring-ink/12 outline-none transition-colors focus:ring-orange/60"
+                />
+                {f.suffix && (
+                  <span className="font-mono-tech pointer-events-none absolute end-4 text-sm text-ink/40">
+                    {f.suffix}
+                  </span>
+                )}
+              </span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div className="relative overflow-hidden rounded-3xl bg-ink p-5 text-white sm:p-6">
+        <div className="bg-grid pointer-events-none absolute inset-0 opacity-[0.07]" />
+        <div className="relative flex h-full flex-col">
+          <dl className="flex flex-col gap-2.5">
+            {rows.map((r) => (
+              <div
+                key={r.label}
+                className={`flex items-baseline justify-between gap-3 rounded-xl px-3 py-2.5 ${
+                  r.strong ? "bg-white/10" : ""
+                }`}
+              >
+                <dt className="text-sm text-white/65">{r.label}</dt>
+                <dd className="font-mono-tech shrink-0 text-lg font-700 tabular-nums">
+                  {r.val}
+                  {r.unit && <span className="ms-1 text-xs text-white/45">{r.unit}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-auto pt-5">
+            <div className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-4">
+              <span className="text-sm font-700 text-white/70">{s.results.ret}</span>
+              <span className="font-display text-4xl font-800 tabular-nums text-orange">
+                {ready ? `${fmt(ret)}x` : "—"}
+              </span>
+            </div>
+            <p
+              aria-live="polite"
+              className={`mt-3 rounded-xl px-3.5 py-2.5 text-sm font-700 ring-1 ${
+                ready && verdict
+                  ? verdict.tone === "good"
+                    ? "bg-emerald-500/15 text-emerald-200 ring-emerald-400/30"
+                    : verdict.tone === "mid"
+                      ? "bg-amber-500/15 text-amber-200 ring-amber-400/30"
+                      : "bg-rose-500/15 text-rose-200 ring-rose-400/30"
+                  : "bg-white/5 text-white/45 ring-white/10"
+              }`}
+            >
+              {ready && verdict ? verdict.label : s.emptyHint}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );

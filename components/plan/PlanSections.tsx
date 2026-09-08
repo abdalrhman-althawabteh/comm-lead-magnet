@@ -7,7 +7,9 @@ import type {
   CtaSection,
   FrameworkSection,
   PlanSection,
+  PointsSection,
   ScriptsSection,
+  ServiceSection,
   TemplateSection,
 } from "@/lib/plans/types";
 import {
@@ -17,6 +19,7 @@ import {
   NicheScorecard,
   ProspectTracker,
   Reveal,
+  RoiCalculator,
 } from "./interactive";
 
 // Button chrome only — plan content lives in lib/plans/.
@@ -144,12 +147,14 @@ function Framework({ s, lang }: { s: FrameworkSection; lang: Lang }) {
         <p className="mt-2 text-foreground/80">{s.example}</p>
       </div>
 
-      <CopyBlock
-        title={s.promptLabel}
-        text={s.prompt}
-        copyLabel={UI[lang].copy}
-        copiedLabel={UI[lang].copied}
-      />
+      {s.prompt && (
+        <CopyBlock
+          title={s.promptLabel}
+          text={s.prompt}
+          copyLabel={UI[lang].copy}
+          copiedLabel={UI[lang].copied}
+        />
+      )}
     </div>
   );
 }
@@ -312,6 +317,187 @@ function Cta({ s, url }: { s: CtaSection; url: string }) {
   );
 }
 
+
+/** A labelled block inside a service card. */
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <dt className="font-mono-tech mb-1 text-xs font-700 uppercase tracking-[0.12em] text-orange">
+        {label}
+      </dt>
+      <dd className="text-[0.95rem] leading-relaxed text-foreground/75">{children}</dd>
+    </div>
+  );
+}
+
+function Service({ s, lang }: { s: ServiceSection; lang: Lang }) {
+  const L = s.labels;
+  return (
+    <div className="flex flex-col gap-5">
+      {/* the one line that is the offer */}
+      <div className="rounded-2xl bg-white p-5 shadow-hard ring-2 ring-ink sm:p-6">
+        <span className="font-mono-tech text-xs font-700 uppercase tracking-[0.16em] text-orange">
+          {L.sellAs}
+        </span>
+        <p className="mt-2 font-display text-lg font-700 leading-relaxed sm:text-xl">
+          “{s.sellAs}”
+        </p>
+      </div>
+
+      {/* the owner's own words */}
+      <blockquote className="rounded-2xl bg-cream/80 p-5 ring-1 ring-ink/10">
+        <span className="font-mono-tech mb-1.5 block text-xs font-700 uppercase tracking-[0.12em] text-ink/45">
+          {L.problem}
+        </span>
+        <p className="border-s-4 border-orange/50 ps-4 text-[0.95rem] italic leading-relaxed text-foreground/80">
+          {s.problem}
+        </p>
+      </blockquote>
+
+      {/* the numbers */}
+      <div>
+        <span className="font-mono-tech mb-2.5 block text-xs font-700 uppercase tracking-[0.12em] text-orange">
+          {L.stats}
+        </span>
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          {s.stats.map((st) => (
+            <div
+              key={st.text}
+              className="flex gap-3 rounded-2xl bg-card p-4 ring-2 ring-ink/10 transition-all hover:ring-orange/35"
+            >
+              <span className="font-display shrink-0 text-2xl font-800 leading-none text-orange">
+                {st.value}
+              </span>
+              <span className="text-sm leading-snug text-foreground/70">{st.text}</span>
+            </div>
+          ))}
+        </div>
+        {s.statsNote && (
+          <p className="mt-2.5 text-sm text-foreground/50">{s.statsNote}</p>
+        )}
+      </div>
+
+      {s.callout && (
+        <div className="rounded-2xl bg-orange-soft p-5 ring-1 ring-orange/25">
+          <span className="font-mono-tech text-xs font-700 uppercase tracking-[0.14em] text-orange-deep">
+            {s.callout.label}
+          </span>
+          <p className="mt-2 text-[0.95rem] leading-relaxed text-foreground/85">{s.callout.text}</p>
+        </div>
+      )}
+
+      {/* what you build + what you ask */}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="rounded-2xl bg-card p-5 ring-2 ring-ink/10">
+          <Field label={L.build}>
+            <ul className="flex flex-col gap-2">
+              {s.build.map((b) => (
+                <li key={b} className="flex gap-2">
+                  <Icon name="check" size={15} className="mt-1 shrink-0 text-orange" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </Field>
+        </div>
+        <div className="rounded-2xl bg-card p-5 ring-2 ring-ink/10">
+          <Field label={L.discovery}>
+            <ol className="flex flex-col gap-2">
+              {s.discovery.map((q, i) => (
+                <li key={q} className="flex gap-2.5">
+                  <span className="font-mono-tech shrink-0 text-sm font-700 text-orange">
+                    {i + 1}
+                  </span>
+                  <span>{q}</span>
+                </li>
+              ))}
+            </ol>
+          </Field>
+        </div>
+      </div>
+
+      {/* the words to say */}
+      <CopyBlock
+        title={L.pitch}
+        text={s.pitch}
+        copyLabel={UI[lang].copy}
+        copiedLabel={UI[lang].copied}
+      />
+
+      {s.extraList && (
+        <div className="rounded-2xl bg-card p-5 ring-2 ring-ink/10">
+          <Field label={s.extraList.label}>
+            <ol className="flex flex-col gap-2">
+              {s.extraList.items.map((it, i) => (
+                <li key={it} className="flex gap-2.5">
+                  <span className="font-mono-tech shrink-0 text-sm font-700 text-ink/30">
+                    {i + 1}
+                  </span>
+                  <span>{it}</span>
+                </li>
+              ))}
+            </ol>
+          </Field>
+        </div>
+      )}
+
+      {/* buyers / pricing / kpi */}
+      <dl className="grid gap-4 rounded-2xl bg-cream/70 p-5 ring-1 ring-ink/10 sm:grid-cols-3">
+        <Field label={L.buyers}>
+          {s.buyers}
+          {s.buyersRule && (
+            <span className="mt-1.5 block font-700 text-ink/70">{s.buyersRule}</span>
+          )}
+        </Field>
+        <Field label={L.pricing}>{s.pricing}</Field>
+        <Field label={L.kpi}>{s.kpi}</Field>
+      </dl>
+
+      {/* the objection */}
+      <div className="rounded-2xl bg-card ring-2 ring-ink/10">
+        <div className="flex items-start gap-2.5 border-b border-ink/8 px-5 py-3.5">
+          <span className="font-mono-tech shrink-0 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-700 text-rose-800">
+            {L.objection}
+          </span>
+          <p className="font-display font-700 italic">“{s.objection.q}”</p>
+        </div>
+        <div className="flex items-start gap-2.5 px-5 py-4">
+          <span className="font-mono-tech shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-700 text-emerald-800">
+            {L.answer}
+          </span>
+          <p className="text-[0.95rem] leading-relaxed text-foreground/80">{s.objection.a}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Points({ s }: { s: PointsSection }) {
+  return (
+    <div className="flex flex-col gap-3">
+      {s.points.map((p, i) => (
+        <div
+          key={p.title}
+          className="flex gap-4 rounded-2xl bg-card p-5 ring-2 ring-ink/10 transition-all hover:-translate-y-0.5 hover:ring-orange/35"
+        >
+          <span className="font-display shrink-0 text-2xl font-800 leading-none text-ink/15">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <div className="min-w-0">
+            <h3 className="font-display text-lg font-700 leading-snug">{p.title}</h3>
+            <p className="mt-1 text-[0.95rem] leading-relaxed text-foreground/70">{p.text}</p>
+          </div>
+        </div>
+      ))}
+      {s.closing && (
+        <p className="mt-2 rounded-2xl bg-orange-soft px-5 py-4 text-center font-display text-lg font-700 ring-1 ring-orange/20">
+          {s.closing}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function PlanSectionView({
   s,
   lang,
@@ -365,6 +551,25 @@ export function PlanSectionView({
           <p className="mt-6 rounded-2xl bg-orange-soft px-5 py-4 text-center font-display text-lg font-700 ring-1 ring-orange/20">
             {s.closing}
           </p>
+        </SectionShell>
+      );
+    case "service":
+      return (
+        <SectionShell s={s}>
+          <Service s={s} lang={lang} />
+        </SectionShell>
+      );
+    case "roi":
+      return (
+        <SectionShell s={s} tinted>
+          <RoiCalculator s={s} />
+          <p className="mt-5 text-center text-sm text-foreground/55">{s.note}</p>
+        </SectionShell>
+      );
+    case "points":
+      return (
+        <SectionShell s={s} tinted>
+          <Points s={s} />
         </SectionShell>
       );
     case "cta":
