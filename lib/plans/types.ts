@@ -17,21 +17,22 @@ interface Base {
 /** 01 — pick what you sell: service types with buyer / problem / result / demo / pitch. */
 export interface CardsSection extends Base {
   kind: "cards";
-  labels: { buyer: string; problem: string; result: string; demo: string; pitch: string };
+  /** buyer / result / pitch are optional — a card shows only the rows it has. */
+  labels: { buyer?: string; problem: string; result?: string; demo: string; pitch?: string };
   cards: {
     title: string;
-    buyer: string;
+    buyer?: string;
     problem: string;
-    result: string;
+    result?: string;
     demo: string;
-    pitch: string;
+    pitch?: string;
   }[];
 }
 
 /** 02 — niche scorecard: 6 criteria scored 1–5, verdict from the total. */
 export interface ScorecardSection extends Base {
   kind: "scorecard";
-  criteria: { q: string; hint: string }[];
+  criteria: { q: string; hint?: string }[];
   totalLabel: string;
   emptyHint: string;
   /** Checked high → low; first `min` the score reaches wins. */
@@ -55,10 +56,10 @@ export interface TemplateSection extends Base {
   templateLabel: string;
   /** `[...]` slots are highlighted automatically by the renderer. */
   template: string;
-  wrong: { label: string; text: string; why: string };
-  right: { label: string; text: string; why: string };
-  contrast: { label: string; text: string }[];
-  closing: string;
+  wrong: { label: string; text: string; why?: string };
+  right: { label: string; text: string; why?: string };
+  contrast?: { label: string; text: string }[];
+  closing?: string;
 }
 
 /** 05 — first 50 prospects: source quotas + a downloadable tracker template. */
@@ -75,9 +76,9 @@ export interface TrackerSection extends Base {
 /** 06 — the first message: an anti-example plus 3 copyable scripts. */
 export interface ScriptsSection extends Base {
   kind: "scripts";
-  anti: { label: string; text: string; why: string };
+  anti: { label: string; text: string; why?: string };
   whyLabel: string;
-  scripts: { label: string; body: string; why: string }[];
+  scripts: { label: string; body: string; why?: string }[];
 }
 
 /** 07 — the 7-day plan: a checkable day list. */
@@ -145,7 +146,7 @@ export interface RoiSection extends Base {
   emptyHint: string;
   /** Checked high → low against the return multiple. */
   verdicts: { min: number; label: string; tone: "bad" | "mid" | "good" }[];
-  note: string;
+  note?: string;
 }
 
 /** A plain numbered list of points — mistakes, rules, reminders. */
@@ -201,6 +202,8 @@ export interface Plan {
   slug: string;
   /** Every CTA on the page points here. No link ever leaves for the marketing site. */
   communityUrl: string;
+  /** "simple": bigger type, less chrome — see the `simple:` variant in globals.css. */
+  look?: "simple";
   ar: PlanCopy;
   en: PlanCopy;
 }

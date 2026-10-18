@@ -45,23 +45,25 @@ function SectionShell({
     <section
       id={`s${s.num}`}
       data-plan-section={s.num}
-      className={`scroll-mt-28 py-12 sm:py-20 ${tinted ? "bg-grid rounded-[2rem] sm:rounded-[2.5rem]" : ""}`}
+      className={`scroll-mt-28 py-12 sm:py-20 simple:py-16 simple:sm:py-24 ${tinted ? "bg-grid rounded-[2rem] sm:rounded-[2.5rem] simple:bg-white" : ""}`}
     >
       <div className="mx-auto w-full max-w-4xl px-5 sm:px-8">
         <Reveal>
-          <div className="mb-6 flex items-center gap-3 border-b border-ink/10 pb-4 sm:mb-8 sm:gap-4">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-orange-soft text-orange ring-1 ring-orange/20 sm:h-12 sm:w-12">
+          <div className="mb-6 flex items-center gap-3 border-b border-ink/10 pb-4 sm:mb-8 sm:gap-4 simple:border-0 simple:pb-0">
+            <span className="simple:hidden grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-orange-soft text-orange ring-1 ring-orange/20 sm:h-12 sm:w-12">
               <Icon name={s.icon} size={24} />
             </span>
-            <span className="font-mono-tech shrink-0 rounded-xl bg-ink px-2 py-1 text-xs font-700 tabular-nums text-white">
+            <span className="font-mono-tech shrink-0 rounded-xl bg-ink px-2 py-1 text-xs font-700 tabular-nums text-white simple:bg-orange simple:px-2.5 simple:text-lg">
               {s.num}
             </span>
-            <h2 className="min-w-0 font-display text-2xl font-800 leading-tight tracking-tight sm:text-4xl">
+            <h2 className="min-w-0 font-display text-2xl font-800 leading-tight tracking-tight sm:text-4xl simple:text-3xl simple:sm:text-5xl">
               {s.title}
             </h2>
           </div>
           {s.intro && (
-            <p className="mb-7 text-[0.95rem] text-foreground/65 sm:mb-8 sm:text-lg">{s.intro}</p>
+            <p className="mb-7 text-[0.95rem] text-foreground/65 sm:mb-8 sm:text-lg simple:text-xl simple:leading-relaxed simple:text-foreground/80 simple:sm:text-2xl">
+              {s.intro}
+            </p>
           )}
         </Reveal>
         <Reveal delay={90}>{children}</Reveal>
@@ -87,25 +89,25 @@ function withSlots(text: string) {
 }
 
 function Cards({ s }: { s: CardsSection }) {
-  const rows = ["buyer", "problem", "result", "demo", "pitch"] as const;
+  const rows = (["buyer", "problem", "result", "demo", "pitch"] as const).filter((r) => s.labels[r]);
   return (
-    <div className="grid gap-4 md:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-3 simple:md:grid-cols-1">
       {s.cards.map((c, i) => (
         <article
           key={c.title}
           className="flex flex-col rounded-3xl bg-card p-5 ring-2 ring-ink/10 transition-all hover:-translate-y-1.5 hover:ring-orange/40 hover:shadow-soft"
         >
           <div className="mb-4 flex items-start justify-between gap-2">
-            <h3 className="font-display text-lg font-800 leading-snug">{c.title}</h3>
-            <span className="font-mono-tech text-xs text-ink/25">0{i + 1}</span>
+            <h3 className="font-display text-lg font-800 leading-snug simple:text-2xl">{c.title}</h3>
+            <span className="font-mono-tech text-xs text-ink/25 simple:hidden">0{i + 1}</span>
           </div>
-          <dl className="flex flex-col gap-3 text-sm">
+          <dl className="flex flex-col gap-3 text-sm simple:grid simple:gap-5 simple:text-lg simple:sm:grid-cols-2">
             {rows.map((r) => (
               <div key={r}>
-                <dt className="font-mono-tech mb-0.5 text-xs uppercase tracking-[0.1em] text-orange">
+                <dt className="font-mono-tech mb-0.5 text-xs uppercase tracking-[0.1em] text-orange simple:text-sm simple:font-700">
                   {s.labels[r]}
                 </dt>
-                <dd className="text-foreground/70">{c[r]}</dd>
+                <dd className="text-foreground/70 simple:text-foreground/85">{c[r]}</dd>
               </div>
             ))}
           </dl>
@@ -123,14 +125,14 @@ function Framework({ s, lang }: { s: FrameworkSection; lang: Lang }) {
         <span className="font-mono-tech text-xs font-700 uppercase tracking-[0.16em] text-orange">
           {s.rule.label}
         </span>
-        <p className="mt-2 font-display text-lg font-700 leading-relaxed">{s.rule.text}</p>
+        <p className="mt-2 font-display text-lg font-700 leading-relaxed simple:text-xl simple:sm:text-2xl">{s.rule.text}</p>
       </div>
 
       {/* Input → AI → Action → Result */}
       <div className="flex flex-wrap items-center justify-center gap-2 rounded-2xl bg-cream/70 px-4 py-5 ring-1 ring-ink/8">
         {s.flow.map((step, i) => (
           <div key={step} className="flex items-center gap-2">
-            <span className="font-mono-tech rounded-xl bg-white px-4 py-2.5 text-sm font-700 ring-2 ring-ink/12">
+            <span className="font-mono-tech rounded-xl bg-white px-4 py-2.5 text-sm font-700 ring-2 ring-ink/12 simple:text-base">
               {step}
             </span>
             {i < s.flow.length - 1 && (
@@ -144,7 +146,7 @@ function Framework({ s, lang }: { s: FrameworkSection; lang: Lang }) {
         <span className="font-mono-tech text-xs font-700 uppercase tracking-[0.16em] text-orange-deep">
           {s.exampleLabel}
         </span>
-        <p className="mt-2 text-foreground/80">{s.example}</p>
+        <p className="mt-2 text-foreground/80 simple:text-lg simple:leading-relaxed simple:text-foreground/90">{s.example}</p>
       </div>
 
       {s.prompt && (
@@ -171,7 +173,7 @@ function Template({ s, lang }: { s: TemplateSection; lang: Lang }) {
             </span>
             <CopyButton text={s.template} label={UI[lang].copy} done={UI[lang].copied} />
           </div>
-          <p className="font-display text-xl font-700 leading-relaxed sm:text-2xl">
+          <p className="font-display text-xl font-700 leading-relaxed sm:text-2xl simple:sm:text-3xl">
             {withSlots(s.template)}
           </p>
         </div>
@@ -196,12 +198,13 @@ function Template({ s, lang }: { s: TemplateSection; lang: Lang }) {
               <Icon name={ok ? "check" : "close"} size={14} />
               {d.label}
             </span>
-            <p className="font-display text-lg font-700 leading-snug">“{d.text}”</p>
-            <p className="mt-2.5 text-sm text-foreground/60">{d.why}</p>
+            <p className="font-display text-lg font-700 leading-snug simple:text-xl">“{d.text}”</p>
+            {d.why && <p className="mt-2.5 text-sm text-foreground/60">{d.why}</p>}
           </div>
         ))}
       </div>
 
+      {s.contrast && (
       <div className="grid gap-4 sm:grid-cols-2">
         {s.contrast.map((c) => (
           <div
@@ -213,8 +216,9 @@ function Template({ s, lang }: { s: TemplateSection; lang: Lang }) {
           </div>
         ))}
       </div>
+      )}
 
-      <p className="text-center font-display text-lg font-700">{s.closing}</p>
+      {s.closing && <p className="text-center font-display text-lg font-700">{s.closing}</p>}
     </div>
   );
 }
@@ -227,27 +231,29 @@ function Scripts({ s, lang }: { s: ScriptsSection; lang: Lang }) {
           <Icon name="close" size={14} />
           {s.anti.label}
         </span>
-        <p className="font-display text-lg font-700 leading-snug text-rose-950/85 line-through decoration-rose-400/60">
+        <p className="font-display text-lg font-700 leading-snug text-rose-950/85 line-through decoration-rose-400/60 simple:text-xl">
           {s.anti.text}
         </p>
-        <p className="mt-2 text-sm text-rose-900/70">{s.anti.why}</p>
+        {s.anti.why && <p className="mt-2 text-sm text-rose-900/70">{s.anti.why}</p>}
       </div>
 
       {s.scripts.map((sc) => (
         <div key={sc.label} className="rounded-2xl bg-card ring-2 ring-ink/10">
           <div className="flex items-center justify-between gap-3 border-b border-ink/8 px-5 py-3.5">
-            <span className="font-display font-800">{sc.label}</span>
+            <span className="font-display font-800 simple:text-lg">{sc.label}</span>
             <CopyButton text={sc.body} label={UI[lang].copy} done={UI[lang].copied} />
           </div>
-          <p dir="auto" className="px-5 py-4 leading-relaxed text-foreground/85">
+          <p dir="auto" className="px-5 py-4 leading-relaxed text-foreground/85 simple:text-lg simple:leading-loose">
             {withSlots(sc.body)}
           </p>
-          <div className="flex items-start gap-2 border-t border-ink/8 bg-cream/60 px-5 py-3">
-            <span className="font-mono-tech shrink-0 text-xs font-700 uppercase tracking-[0.12em] text-orange">
-              {s.whyLabel}
-            </span>
-            <p className="text-sm text-foreground/65">{sc.why}</p>
-          </div>
+          {sc.why && (
+            <div className="flex items-start gap-2 border-t border-ink/8 bg-cream/60 px-5 py-3">
+              <span className="font-mono-tech shrink-0 text-xs font-700 uppercase tracking-[0.12em] text-orange">
+                {s.whyLabel}
+              </span>
+              <p className="text-sm text-foreground/65">{sc.why}</p>
+            </div>
+          )}
         </div>
       ))}
     </div>
@@ -264,11 +270,11 @@ function Cta({ s, url }: { s: CtaSection; url: string }) {
         <h3 className="font-display text-2xl font-800 leading-tight tracking-tight sm:text-4xl">
           {s.title}
         </h3>
-        <p className="max-w-2xl text-sm leading-relaxed text-white/75 sm:text-lg">{s.body}</p>
+        <p className="max-w-2xl text-sm leading-relaxed text-white/75 sm:text-lg simple:text-lg simple:text-white/85 simple:sm:text-xl">{s.body}</p>
 
         <ul className="my-1 grid w-full gap-2 text-start sm:my-2 sm:grid-cols-2 sm:gap-2.5">
           {s.bullets.map((b) => (
-            <li key={b} className="flex items-start gap-2.5 text-sm text-white/80 sm:text-base">
+            <li key={b} className="flex items-start gap-2.5 text-sm text-white/80 sm:text-base simple:text-lg">
               <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-orange text-white sm:h-6 sm:w-6">
                 <Icon name="check" size={12} />
               </span>
@@ -297,7 +303,7 @@ function Cta({ s, url }: { s: CtaSection; url: string }) {
                 <Icon name={f.ok ? "check" : "close"} size={13} />
                 {f.label}
               </span>
-              <p className="text-sm text-white/75">{f.text}</p>
+              <p className="text-sm text-white/75 simple:text-base">{f.text}</p>
             </div>
           ))}
         </div>
@@ -563,7 +569,7 @@ export function PlanSectionView({
       return (
         <SectionShell s={s} tinted>
           <RoiCalculator s={s} />
-          <p className="mt-5 text-center text-sm text-foreground/55">{s.note}</p>
+          {s.note && <p className="mt-5 text-center text-sm text-foreground/55">{s.note}</p>}
         </SectionShell>
       );
     case "points":

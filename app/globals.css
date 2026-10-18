@@ -131,3 +131,19 @@ body {
   .animate-floaty, .pop-in { animation: none; opacity: 1; }
   html { scroll-behavior: auto; }
 }
+
+/* The "simple" plan look (Plan.look): bigger type, less chrome.
+   Components opt in with `simple:` classes; these two override unlayered classes. */
+@custom-variant simple (&:is([data-look="simple"] *));
+[data-look="simple"] .bg-grid {
+  background-image: none;
+}
+[data-look="simple"] .font-mono-tech {
+  font-family: var(--font-display);
+  letter-spacing: normal;
+  text-transform: none;
+}
+/* No extra-small text in the simple look — the micro-labels are what made it feel busy. */
+[data-look="simple"] .text-xs {
+  font-size: 0.875rem;
+}

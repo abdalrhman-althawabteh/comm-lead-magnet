@@ -103,7 +103,8 @@ export function PlanPage({ plan }: { plan: Plan }) {
   const url = plan.communityUrl;
 
   return (
-    <>
+    // `contents` keeps the body's flex column; the attribute only switches the look.
+    <div data-look={plan.look} className="contents">
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
         <nav className="mx-auto flex max-w-4xl items-center justify-between gap-2 rounded-2xl bg-white/90 px-3 py-2.5 ring-2 ring-ink/10 backdrop-blur-md sm:px-6">
           {/* Brand mark only — deliberately not a link. Nothing here leads off this page
@@ -140,17 +141,17 @@ export function PlanPage({ plan }: { plan: Plan }) {
         <section className="relative overflow-hidden bg-grid">
           <div className="glow-peach pointer-events-none absolute inset-0" />
           <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-5 pt-12 pb-10 text-center sm:gap-6 sm:px-8 sm:pt-20 sm:pb-14">
-            <span className="pop-in font-mono-tech rounded-full bg-white px-4 py-1.5 text-xs font-700 uppercase tracking-[0.16em] text-orange ring-2 ring-orange/30 sm:text-sm">
+            <span className="pop-in simple:hidden font-mono-tech rounded-full bg-white px-4 py-1.5 text-xs font-700 uppercase tracking-[0.16em] text-orange ring-2 ring-orange/30 sm:text-sm">
               {c.eyebrow}
             </span>
 
-            <h1 className="pop-in font-display text-[1.75rem] font-800 leading-[1.25] tracking-tight sm:text-5xl sm:leading-[1.15]">
+            <h1 className="pop-in font-display text-[1.75rem] font-800 leading-[1.25] tracking-tight sm:text-5xl sm:leading-[1.15] simple:text-[2.4rem] simple:sm:text-6xl">
               {c.titlePre} <span className="marker">{c.titleMark}</span> {c.titlePost}
             </h1>
 
-            <p className="pop-in max-w-2xl text-base text-foreground/70 sm:text-lg">{c.subtitle}</p>
+            <p className="pop-in max-w-2xl text-base text-foreground/70 sm:text-lg simple:text-xl simple:leading-relaxed simple:text-foreground/80 simple:sm:text-2xl">{c.subtitle}</p>
 
-            <div className="pop-in flex flex-wrap items-center justify-center gap-2">
+            <div className="pop-in flex flex-wrap items-center justify-center gap-2 simple:hidden">
               {c.meta.map((m) => (
                 <span
                   key={m}
@@ -174,11 +175,11 @@ export function PlanPage({ plan }: { plan: Plan }) {
                     href={`#s${s.num}`}
                     className="flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors hover:bg-orange-soft"
                   >
-                    <span className="font-mono-tech text-xs font-700 tabular-nums text-orange">
+                    <span className="font-mono-tech text-xs font-700 tabular-nums text-orange simple:text-base">
                       {s.num}
                     </span>
-                    <Icon name={s.icon} size={17} className="shrink-0 text-ink/35" />
-                    <span className="min-w-0 truncate text-sm font-700">{s.title}</span>
+                    <Icon name={s.icon} size={17} className="shrink-0 text-ink/35 simple:hidden" />
+                    <span className="min-w-0 truncate text-sm font-700 simple:text-base">{s.title}</span>
                   </a>
                 </li>
               ))}
@@ -194,8 +195,8 @@ export function PlanPage({ plan }: { plan: Plan }) {
               <div className="pointer-events-none absolute -top-14 end-0 h-40 w-40 rounded-full bg-orange/25 blur-3xl" />
               <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
                 <div className="min-w-0">
-                  <p className="text-sm leading-relaxed text-white/80 sm:text-base">{c.teaser.text}</p>
-                  <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
+                  <p className="text-sm leading-relaxed text-white/80 sm:text-base simple:text-lg simple:text-white/90">{c.teaser.text}</p>
+                  <ul className="mt-3 simple:hidden flex flex-wrap gap-x-4 gap-y-1.5">
                     {c.teaser.points.map((p) => (
                       <li
                         key={p}
@@ -235,6 +236,6 @@ export function PlanPage({ plan }: { plan: Plan }) {
           <span>© 2026 Leads Alchemy</span>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

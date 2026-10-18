@@ -161,7 +161,7 @@ export function CopyBlock({
       </div>
       <pre
         dir="auto"
-        className={`overflow-x-auto whitespace-pre-wrap px-4 py-4 text-[0.8rem] leading-relaxed sm:text-sm ${
+        className={`overflow-x-auto whitespace-pre-wrap px-4 py-4 text-[0.8rem] leading-relaxed sm:text-sm simple:text-sm simple:sm:text-base ${
           dark ? "text-white/85" : "text-foreground/85"
         }`}
       >
@@ -198,11 +198,11 @@ export function NicheScorecard({ s }: { s: ScorecardSection }) {
             className="flex flex-col gap-3 rounded-2xl px-3 py-3.5 transition-colors odd:bg-cream/60 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
           >
             <div className="min-w-0">
-              <p className="font-display font-700">
-                <span className="font-mono-tech me-2 text-sm text-orange">{i + 1}</span>
+              <p className="font-display font-700 simple:text-xl">
+                <span className="font-mono-tech me-2 text-sm text-orange simple:text-xl">{i + 1}</span>
                 {c.q}
               </p>
-              <p className="mt-0.5 text-sm text-foreground/55">{c.hint}</p>
+              {c.hint && <p className="mt-0.5 text-sm text-foreground/55">{c.hint}</p>}
             </div>
             <div className="flex shrink-0 justify-between gap-1.5 sm:justify-start" role="group" aria-label={c.q}>
               {[1, 2, 3, 4, 5].map((n) => {
@@ -243,7 +243,7 @@ export function NicheScorecard({ s }: { s: ScorecardSection }) {
         {/* live region so the verdict is announced, not just seen */}
         <p
           aria-live="polite"
-          className={`rounded-2xl px-4 py-2.5 text-center text-sm font-700 ring-2 transition-colors sm:text-start ${
+          className={`rounded-2xl px-4 py-2.5 text-center text-sm font-700 ring-2 transition-colors sm:text-start simple:text-base ${
             complete && verdict
               ? TONE_STYLES[verdict.tone]
               : "bg-cream text-foreground/50 ring-ink/10"
@@ -280,7 +280,7 @@ export function ProspectTracker({ s }: { s: TrackerSection }) {
             className="rounded-2xl bg-card p-4 text-center ring-2 ring-ink/10 transition-all hover:-translate-y-1 hover:ring-orange/40"
           >
             <div className="font-display text-4xl font-800 text-orange">{q.count}</div>
-            <div className="mt-1 text-sm font-700 text-foreground/60">{q.source}</div>
+            <div className="mt-1 text-sm font-700 text-foreground/60 simple:text-base">{q.source}</div>
           </div>
         ))}
         <div className="rounded-2xl bg-ink p-4 text-center text-white">
@@ -290,7 +290,7 @@ export function ProspectTracker({ s }: { s: TrackerSection }) {
       </div>
 
       <div className="overflow-hidden rounded-2xl bg-card ring-2 ring-ink/10">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto simple:hidden">
           <table className="w-full min-w-[640px] text-start text-sm">
             <thead>
               <tr className="border-b-2 border-ink/10 bg-cream/70">
@@ -317,8 +317,8 @@ export function ProspectTracker({ s }: { s: TrackerSection }) {
             </tbody>
           </table>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/8 bg-cream/50 px-4 py-3">
-          <p className="text-sm text-foreground/55">{s.note}</p>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/8 bg-cream/50 px-4 py-3 simple:border-0 simple:p-5">
+          <p className="text-sm text-foreground/55 simple:text-lg simple:text-foreground/85">{s.note}</p>
           <button
             type="button"
             onClick={download}
@@ -366,7 +366,7 @@ export function DayChecklist({ s }: { s: DaysSection }) {
                   {d.day}
                 </span>
                 <span
-                  className={`text-sm font-500 transition-colors sm:text-base ${
+                  className={`text-sm font-500 transition-colors sm:text-base simple:text-lg simple:sm:text-xl ${
                     isDone ? "text-foreground/40 line-through" : ""
                   }`}
                 >
@@ -438,7 +438,7 @@ export function RoiCalculator({ s }: { s: RoiSection }) {
         <div className="flex flex-col gap-3.5">
           {inputs.map((f) => (
             <label key={f.key} className="flex flex-col gap-1.5">
-              <span className="text-sm font-700 text-foreground/75">{f.label}</span>
+              <span className="text-sm font-700 text-foreground/75 simple:text-base simple:text-foreground/90">{f.label}</span>
               <span className="relative flex items-center">
                 <input
                   inputMode="decimal"
@@ -471,7 +471,7 @@ export function RoiCalculator({ s }: { s: RoiSection }) {
                   r.strong ? "bg-white/10" : ""
                 }`}
               >
-                <dt className="text-sm text-white/65">{r.label}</dt>
+                <dt className="text-sm text-white/65 simple:text-base simple:text-white/80">{r.label}</dt>
                 <dd className="font-mono-tech shrink-0 text-lg font-700 tabular-nums">
                   {r.val}
                   {r.unit && <span className="ms-1 text-xs text-white/45">{r.unit}</span>}
@@ -482,7 +482,7 @@ export function RoiCalculator({ s }: { s: RoiSection }) {
 
           <div className="mt-auto pt-5">
             <div className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-4">
-              <span className="text-sm font-700 text-white/70">{s.results.ret}</span>
+              <span className="text-sm font-700 text-white/70 simple:text-lg">{s.results.ret}</span>
               <span className="font-display text-4xl font-800 tabular-nums text-orange">
                 {ready ? `${fmt(ret)}x` : "—"}
               </span>
